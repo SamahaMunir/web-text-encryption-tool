@@ -62,7 +62,7 @@ function handleAlgorithmChange() {
         algorithmInfo.innerHTML = `
             <h4>${info.name}</h4>
             <p>${info.description}</p>
-            ${info.oneWay ? '<p style="color: #dc3545; font-weight: bold;">⚠️ This is a one-way hash - decryption is not possible!</p>' : ''}
+            ${info.oneWay ? '<p style="color: #dc3545; font-weight: bold;">This is a one-way hash - decryption is not possible!</p>' : ''}
         `;
         
         // Show/hide key input based on algorithm
@@ -100,7 +100,7 @@ function validateInputs() {
     
     // Check if plaintext is empty
     if (!plaintextArea.value.trim()) {
-        plaintextError.textContent = '⚠️ Please enter some text to encrypt.';
+        plaintextError.textContent = 'Please enter some text to encrypt.';
         plaintextArea.classList.add('shake');
         setTimeout(() => plaintextArea.classList.remove('shake'), 300);
         isValid = false;
@@ -108,7 +108,7 @@ function validateInputs() {
     
     // Check if algorithm is selected
     if (!algorithmSelect.value) {
-        algorithmError.textContent = '⚠️ Please select an encryption algorithm.';
+        algorithmError.textContent = 'Please select an encryption algorithm.';
         algorithmSelect.classList.add('shake');
         setTimeout(() => algorithmSelect.classList.remove('shake'), 300);
         isValid = false;
@@ -167,6 +167,13 @@ function handleEncrypt() {
         }
         
         ciphertextArea.value = result;
+        
+        // Visual feedback for successful encryption
+        ciphertextArea.style.backgroundColor = '#d4edda';
+        setTimeout(() => {
+            ciphertextArea.style.backgroundColor = '';
+        }, 1000);
+        
     } catch (error) {
         alert('Encryption error: ' + error.message);
     }
@@ -238,6 +245,12 @@ function handleDecrypt() {
         }
         
         plaintextArea.value = result;
+        
+        // Visual feedback for successful decryption
+        plaintextArea.style.backgroundColor = '#d4edda';
+        setTimeout(() => {
+            plaintextArea.style.backgroundColor = '';
+        }, 1000);
     } catch (error) {
         alert('Decryption error: ' + error.message);
     }
@@ -245,12 +258,15 @@ function handleDecrypt() {
 
 // Caesar Cipher Implementation
 function caesarEncrypt(text, shift) {
+    // Normalize shift to a value between 0 and 25
+    const s = ((shift % 26) + 26) % 26;
+
     return text.split('').map(char => {
         if (char.match(/[a-z]/i)) {
             const code = char.charCodeAt(0);
             const isUpperCase = code >= 65 && code <= 90;
             const base = isUpperCase ? 65 : 97;
-            return String.fromCharCode(((code - base + shift) % 26) + base);
+            return String.fromCharCode(((code - base + s) % 26) + base);
         }
         return char;
     }).join('');
@@ -280,7 +296,7 @@ function handleCopy() {
     document.execCommand('copy');
     
     const originalText = copyBtn.textContent;
-    copyBtn.textContent = '✅ Copied!';
+    copyBtn.textContent = 'Copied!';
     copyBtn.style.background = '#218838';
     
     setTimeout(() => {
