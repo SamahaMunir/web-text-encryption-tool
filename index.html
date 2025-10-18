@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web-Based Text Encryption Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Text Encryption Tool</h1>
+            <p>Secure your messages with multiple encryption algorithms</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <div class="form-group">
+                    <label for="plaintext">Enter Text:</label>
+                    <textarea id="plaintext" placeholder="Type your message here..." rows="6"></textarea>
+                    <span class="error-message" id="plaintext-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="algorithm">Select Encryption Algorithm:</label>
+                    <select id="algorithm">
+                        <option value="">-- Choose an algorithm --</option>
+                        <option value="caesar">Caesar Cipher</option>
+                        <option value="aes">AES (Advanced Encryption Standard)</option>
+                        <option value="des">DES (Data Encryption Standard)</option>
+                        <option value="base64">Base64 Encoding</option>
+                        <option value="sha256">SHA-256 Hash</option>
+                    </select>
+                    <span class="error-message" id="algorithm-error"></span>
+                </div>
+
+                <div class="form-group" id="key-group" style="display: none;">
+                    <label for="key">Encryption Key:</label>
+                    <input type="text" id="key" placeholder="Enter encryption key (for AES/DES)">
+                    <small>For Caesar Cipher, enter a number (shift value)</small>
+                </div>
+
+                <div class="button-group">
+                    <button id="encrypt-btn" class="btn btn-primary">🔒 Encrypt</button>
+                    <button id="decrypt-btn" class="btn btn-secondary">🔓 Decrypt</button>
+                    <button id="clear-btn" class="btn btn-clear">Clear</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="ciphertext">Result:</label>
+                    <textarea id="ciphertext" placeholder="Encrypted/Decrypted text will appear here..." rows="6" readonly></textarea>
+                    <button id="copy-btn" class="btn btn-copy">📋 Copy to Clipboard</button>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>ℹ️ Algorithm Information</h3>
+                <div id="algorithm-info">
+                    <p>Select an encryption algorithm to see its description.</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Created by: SamahaMunir | Date: October 2025</p>
+            <p>⚠️ Educational purposes only - Not for production use</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
